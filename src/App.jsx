@@ -32,7 +32,8 @@ const CONFIG = {
   leadershipTitle: "Experiencia y Confianza",
   
   // Información de Contacto
-  phone: "314-200-5509",
+  whatsappNumber: "6363778894", // Agregado para el redireccionamiento
+  phone: "636-377-8894",
   email: "financial@everttax.com",
   
   // 📄 CONTENIDOS LEGALES EDITABLES
@@ -63,7 +64,7 @@ const Modal = ({ isOpen, onClose, type }) => {
   const content = CONFIG.legalTexts[type];
 
   return (
-    <div className="fixed inset-0 z- flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-300">
+    <div className="fixed inset-0 z- flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-300 text-left">
       <div className="bg-white rounded-[2.5rem] max-w-2xl w-full p-8 md:p-12 shadow-2xl relative animate-in zoom-in-95 duration-300">
         <button onClick={onClose} className="absolute top-6 right-6 text-slate-400 hover:text-slate-600 transition-colors">
           <X size={24} />
@@ -86,6 +87,20 @@ const Modal = ({ isOpen, onClose, type }) => {
 const App = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [modalType, setModalType] = useState(null);
+
+  // ESTADO PARA EL FORMULARIO (Agregado para WhatsApp)
+  const [formData, setFormData] = useState({
+    nombre: '',
+    servicio: 'Empresas / LLC'
+  });
+
+  // LÓGICA DE ENVÍO (Agregado para WhatsApp)
+  const handleWhatsAppRedirect = (e) => {
+    e.preventDefault();
+    const mensaje = `Hola EverTrue, mi nombre es ${formData.nombre}. Estoy interesado en el servicio de: ${formData.servicio}. Por favor, contáctenme para una asesoría.`;
+    const url = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(mensaje)}`;
+    window.open(url, '_blank');
+  };
 
   const services = [
     {
@@ -154,7 +169,7 @@ const App = () => {
           <div className="flex justify-between items-center h-28">
             <div className="flex items-center gap-6">
               <img src={CONFIG.logoUrl} alt="Logo" className="h-20 w-auto object-contain logo-blend" />
-              <div className="hidden lg:block border-l border-slate-200 pl-6 py-2">
+              <div className="hidden lg:block border-l border-slate-200 pl-6 py-2 leading-tight text-left">
                 <span className="block text-2xl font-extrabold tracking-tighter text-[#002855] uppercase">{CONFIG.nombrePrincipal}</span>
                 <span className="block text-[11px] tracking-[0.3em] text-[#C41230] font-bold uppercase mt-1">{CONFIG.apellidoMarca}</span>
               </div>
@@ -174,7 +189,7 @@ const App = () => {
         </div>
 
         {isMenuOpen && (
-          <div className="md:hidden bg-white border-b border-slate-100 px-6 py-8 space-y-6 shadow-xl animate-in slide-in-from-top duration-300">
+          <div className="md:hidden bg-white border-b border-slate-100 px-6 py-8 space-y-6 shadow-xl animate-in slide-in-from-top duration-300 text-left">
             <a href="#inicio" onClick={() => setIsMenuOpen(false)} className="block text-sm font-bold uppercase tracking-widest text-slate-600">Inicio</a>
             <a href="#servicios" onClick={() => setIsMenuOpen(false)} className="block text-sm font-bold uppercase tracking-widest text-slate-600">Servicios</a>
             <a href="#liderazgo" onClick={() => setIsMenuOpen(false)} className="block text-sm font-bold uppercase tracking-widest text-slate-600">Liderazgo</a>
@@ -184,7 +199,7 @@ const App = () => {
       </nav>
 
       {/* Hero */}
-      <section id="inicio" className="relative pt-48 pb-24 bg-[#002855] text-white overflow-hidden">
+      <section id="inicio" className="relative pt-48 pb-24 bg-[#002855] text-white overflow-hidden text-left">
         <div className="absolute top-0 right-0 w-1/4 h-full bg-white/5 -skew-x-12 translate-x-1/3" />
         <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
           <h1 className="text-5xl md:text-7xl font-display font-extrabold leading-tight mb-8 max-w-4xl">{CONFIG.heroTitle}</h1>
@@ -218,7 +233,7 @@ const App = () => {
       </section>
 
       {/* Liderazgo */}
-      <section id="liderazgo" className="py-32 bg-white border-t border-slate-50">
+      <section id="liderazgo" className="py-32 bg-white border-t border-slate-50 text-left">
         <div className="max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
           <div>
             <h2 className="text-[12px] font-extrabold tracking-[0.4em] text-[#C41230] mb-6 uppercase">Trayectoria</h2>
@@ -230,33 +245,44 @@ const App = () => {
             </div>
           </div>
           <div className="bg-[#002855] p-16 rounded-[4rem] text-white shadow-2xl relative">
-            <p className="text-2xl font-display italic mb-10 leading-relaxed">"Convertimos obligaciones fiscales en oportunidades estratégicas para su negocio."</p>
+            <p className="text-2xl font-display italic leading-relaxed">"Convertimos obligaciones fiscales en oportunidades estratégicas para su negocio."</p>
           </div>
         </div>
       </section>
 
-      {/* Contacto */}
-      <section id="contacto" className="py-32 bg-white">
+      {/* Contacto (WhatsApp Integrado) */}
+      <section id="contacto" className="py-32 bg-white text-left">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="bg-[#002855] rounded-[5rem] p-10 md:p-24 grid grid-cols-1 lg:grid-cols-2 gap-20 text-white shadow-2xl">
             <div>
               <h3 className="text-5xl md:text-7xl font-display font-bold mb-8 leading-tight">Contacto</h3>
-              <p className="text-white/60 text-xl mb-12">Estamos listos para construir su base financiera en los Estados Unidos.</p>
+              <p className="text-white/60 text-xl mb-12 leading-relaxed">Estamos listos para construir su base financiera en los Estados Unidos.</p>
               <div className="space-y-8">
                 <div className="flex items-center gap-6"><Phone className="text-[#C41230]" /><span className="text-xl font-bold">{CONFIG.phone}</span></div>
                 <div className="flex items-center gap-6"><Mail className="text-[#C41230]" /><span className="text-xl font-bold lowercase">{CONFIG.email}</span></div>
               </div>
             </div>
-            <div className="bg-white p-12 rounded-[4rem] text-slate-900">
-              <form className="space-y-8" onSubmit={(e) => e.preventDefault()}>
+            <div className="bg-white p-12 rounded-[4rem] text-slate-900 shadow-xl">
+              <form className="space-y-8" onSubmit={handleWhatsAppRedirect}>
                 <div className="space-y-2">
                   <label className="text-xs font-bold uppercase tracking-widest text-slate-400">Nombre Completo</label>
-                  <input type="text" className="w-full px-6 py-4 bg-slate-50 border-0 rounded-2xl focus:ring-2 focus:ring-[#002855] outline-none" placeholder="Su nombre" />
+                  <input 
+                    type="text" 
+                    required
+                    value={formData.nombre}
+                    onChange={(e) => setFormData({...formData, nombre: e.target.value})}
+                    className="w-full px-6 py-4 bg-slate-50 border-0 rounded-2xl focus:ring-2 focus:ring-[#002855] outline-none font-medium" 
+                    placeholder="Su nombre" 
+                  />
                 </div>
                 <div className="space-y-2 relative">
                   <label className="text-xs font-bold uppercase tracking-widest text-slate-400">Servicio de Interés</label>
                   <div className="relative">
-                    <select className="w-full px-8 py-5 bg-slate-50 border-0 rounded-2xl focus:ring-2 focus:ring-[#002855] outline-none appearance-none cursor-pointer">
+                    <select 
+                      value={formData.servicio}
+                      onChange={(e) => setFormData({...formData, servicio: e.target.value})}
+                      className="w-full px-8 py-5 bg-slate-50 border-0 rounded-2xl focus:ring-2 focus:ring-[#002855] outline-none appearance-none cursor-pointer font-medium"
+                    >
                       <option>Empresas / LLC</option>
                       <option>Taxes / Impuestos</option>
                       <option>ITIN</option>
@@ -265,8 +291,8 @@ const App = () => {
                     <ChevronDown className="absolute right-6 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
                   </div>
                 </div>
-                <button type="submit" className="w-full py-6 bg-[#002855] text-white rounded-full font-bold uppercase tracking-widest shadow-xl flex items-center justify-center gap-3 hover:bg-[#C41230] transition-colors">
-                  Enviar Mensaje <ArrowRight size={20} />
+                <button type="submit" className="w-full py-6 bg-[#25D366] text-white rounded-full font-bold uppercase tracking-widest shadow-xl flex items-center justify-center gap-3 hover:scale-[1.02] transition-all text-lg shadow-[#25D366]/20">
+                  Enviar a WhatsApp <ArrowRight size={24} />
                 </button>
               </form>
             </div>
